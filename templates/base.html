@@ -80,6 +80,21 @@
             } else {
                 document.querySelectorAll(".reveal").forEach((element) => element.classList.add("visible"));
             }
+
+            const fieldLayers = document.querySelectorAll("[data-depth]");
+            if (fieldLayers.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                let ticking = false;
+                const move = () => {
+                    for (const layer of fieldLayers) {
+                        const tile = parseFloat(getComputedStyle(layer).getPropertyValue("--tile"));
+                        const y = (scrollY * parseFloat(layer.dataset.depth)) % tile;
+                        layer.style.transform = `translate3d(0, ${-y}px, 0)`;
+                    }
+                    ticking = false;
+                };
+                addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
+                move();
+            }
         </script>
     </body>
 </html>

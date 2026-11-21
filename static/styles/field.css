@@ -60,3 +60,11 @@ body::before { display: none; }
 .logo-strip img { display: block; width: auto; height: 26px; max-width: 150px; object-fit: contain; filter: grayscale(1) brightness(.35); opacity: .75; transition: opacity .2s; }
 .logo-strip img:hover { opacity: 1; }
 @media (max-width: 760px) { .trusted-inner { flex-direction: column; align-items: flex-start; } .logo-strip { justify-content: flex-start; } .logo-strip img { height: 22px; } }
+
+/* Survey field: topographic contours and survey marks behind the homepage, moving at two depths. */
+.field-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.field-layer { --tile: 1500px; position: absolute; top: 0; left: 0; right: 0; height: calc(100vh + var(--tile)); background-repeat: repeat; background-position: 50% 0; background-size: 1200px var(--tile); will-change: transform; }
+.field-contours { background-image: url("../images/field-contours.svg"); opacity: .16; }
+.field-markers { background-image: url("../images/field-markers.svg"); opacity: .45; }
+.hero, .approach, .contact { background: transparent; }
+@media (max-width: 680px) { .field-layer { --tile: 1000px; background-size: 800px var(--tile); } .field-contours { opacity: .12; } }
