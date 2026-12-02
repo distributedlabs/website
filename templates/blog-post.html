@@ -27,7 +27,7 @@
     <div class="shell article-layout blog-layout">
         <aside class="article-aside">
             <span class="eyebrow">{{ trans(key="published_by", lang=lang) }}</span>
-            <p>Distributed Labs</p>
+            <p>{% if page.extra.author %}{{ page.extra.author }}, {% endif %}Distributed Labs</p>
             <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a>
         </aside>
         <div class="prose">

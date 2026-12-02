@@ -68,3 +68,11 @@ body::before { display: none; }
 .field-markers { background-image: url("../images/field-markers.svg"); opacity: .45; }
 .hero, .approach, .contact { background: transparent; }
 @media (max-width: 680px) { .field-layer { --tile: 1000px; background-size: 800px var(--tile); } .field-contours { opacity: .12; } }
+
+/* Blog prose: tables and code blocks. */
+.prose table { display: block; overflow-x: auto; width: 100%; margin: 0 0 1.6em; border-collapse: collapse; font-size: .82em; line-height: 1.45; }
+.prose th, .prose td { padding: .6em .8em; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; min-width: 10ch; }
+.prose th { font: 600 .72rem var(--mono); letter-spacing: .07em; text-transform: uppercase; border-bottom: 2px solid var(--ink); }
+.prose pre { overflow-x: auto; margin: 0 0 1.6em; padding: 1.1em 1.3em; background: var(--ink); color: var(--paper); font: .8rem/1.6 var(--mono); }
+.prose code { font-family: var(--mono); font-size: .85em; }
+.prose pre code { font-size: inherit; }
